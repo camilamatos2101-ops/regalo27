@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>miamor, Genesis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#F9E6E8; --rose:#EBBBC3; --paper:#FFF9F7; --burgundy:#6E1F31; --wine:#3F0E1B;
+  --serif:'Cormorant Garamond','Times New Roman',Times,serif;
+  --script:'Great Vibes','Brush Script MT',cursive;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--blush);color:var(--wine);font-family:var(--serif);font-size:1.25rem;line-height:1.65;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+section{max-width:640px;margin:0 auto;padding:5rem 1.4rem}
+h1,h2{font-weight:600;color:var(--burgundy);line-height:1.15}
+h2{font-size:2.1rem;text-align:center;margin-bottom:.4rem}
+.script{font-family:var(--script);font-weight:400}
+.sub{text-align:center;font-style:italic;margin-bottom:2.2rem;opacity:.85}
+
+/* Gate */
+#gate,#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--blush);padding:2rem;text-align:center;transition:opacity .8s}
+#gate h1{font-family:var(--script);font-size:3.2rem;font-weight:400}
+#gate p{margin:.6rem 0 1.4rem;font-style:italic}
+input{font:inherit;font-size:1.2rem;padding:.7rem 1rem;border:1.5px solid var(--burgundy);border-radius:2px;background:var(--paper);
+  color:var(--wine);text-align:center;width:min(280px,80vw)}
+button{font:inherit;font-size:1.15rem;margin-top:1rem;padding:.7rem 2rem;background:var(--burgundy);color:var(--paper);
+  border:0;border-radius:2px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+#err{min-height:1.6em;margin-top:.6rem;font-style:italic;color:var(--burgundy)}
+.hidden{opacity:0;pointer-events:none}
+.gone{display:none!important}
+
+/* Envelope */
+#intro{background:radial-gradient(circle at 50% 40%,var(--paper),var(--blush) 70%)}
+.env{position:relative;width:min(320px,82vw);aspect-ratio:3/2;cursor:pointer;background:none;border:0;padding:0;margin:0}
+.env .back,.env .front,.env .flap,.env .card{position:absolute;inset:0}
+.env .back{background:var(--rose);border-radius:3px}
+.env .card{background:var(--paper);inset:8% 7% 14% 7%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--script);font-size:2.2rem;color:var(--burgundy);transition:transform .9s ease .45s}
+.env .front{background:linear-gradient(135deg,transparent 49.5%,#D9959F 50%) left/50% 100% no-repeat,
+  linear-gradient(225deg,transparent 49.5%,#D9959F 50%) right/50% 100% no-repeat;
+  clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .front{background:#DFA3AC;clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%)}
+.env .flap{background:#D68C98;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .6s ease}
+.seal{position:absolute;left:50%;top:56%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 35% 30%,#9c2d44,var(--burgundy) 70%);color:var(--paper);display:grid;place-items:center;
+  font-family:var(--script);font-size:1.9rem;box-shadow:0 2px 6px rgba(63,14,27,.4);transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg)}
+.env.open .seal{opacity:0}
+.env.open .card{transform:translateY(-42%)}
+.tap{margin-top:2.2rem;font-style:italic}
+
+/* Hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(3.6rem,17vw,6.2rem);line-height:1}
+.hero .name{font-size:clamp(2.2rem,10vw,3.4rem);letter-spacing:.04em;margin-top:.3rem}
+.hero p{margin-top:1.2rem;font-style:italic}
+.count{display:flex;gap:1.1rem;justify-content:center;margin-top:2rem}
+.count div{min-width:62px}
+.count b{display:block;font-size:2.4rem;color:var(--burgundy);font-weight:600;line-height:1}
+.count span{font-size:1rem;font-style:italic}
+
+/* Letter */
+.letter{background:var(--paper);border:1px solid var(--rose);padding:2.2rem 1.5rem;box-shadow:0 10px 30px rgba(110,31,49,.12);
+  min-height:18rem;text-align:left}
+.letter p{margin-bottom:1.1rem;font-size:1.3rem}
+.letter .sign{font-family:var(--script);font-size:2.2rem;color:var(--burgundy);margin-top:1.4rem}
+.caret::after{content:'';display:inline-block;width:2px;height:1.1em;background:var(--burgundy);margin-left:2px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Songs */
+.song{background:var(--paper);border-left:4px solid var(--burgundy);padding:1.4rem 1.3rem;margin-bottom:2.2rem}
+.song h3{font-size:1.5rem;color:var(--burgundy);font-weight:600;line-height:1.2}
+.song .artist{font-style:italic;margin-bottom:.9rem}
+.song iframe{width:100%;height:152px;border:0;border-radius:12px;display:block;margin-bottom:1rem}
+.song .why{margin-bottom:.8rem}
+.song blockquote{font-style:italic;font-size:1.35rem;color:var(--burgundy);padding-left:1rem;border-left:2px solid var(--rose)}
+.song .when{margin-top:.8rem;font-size:1rem;opacity:.75}
+
+footer{text-align:center;padding:3rem 1rem 4rem}
+footer .script{font-size:2.6rem;color:var(--burgundy)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ 1) CONTRASEÑA ============ -->
+<div id="gate">
+  <h1>miamor</h1>
+  <p>Esta página es solo para ti, Genesis.</p>
+  <label for="pw" class="sub" style="margin:0">Escribe la palabra secreta</label>
+  <input id="pw" type="password" autocomplete="off" aria-describedby="err">
+  <button id="enter" type="button">Entrar</button>
+  <div id="err" role="alert"></div>
+</div>
+
+<!-- ============ 2) INTRO: SOBRE ============ -->
+<div id="intro" class="gone hidden">
+  <button class="env" id="env" type="button" aria-label="Abrir el sobre">
+    <div class="back"></div>
+    <div class="card">para ti</div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <div class="seal">G</div>
+  </button>
+  <p class="tap">Toca el sobre para abrirlo</p>
+</div>
+
+<main id="main" class="gone">
+  <section class="hero">
+    <h1>miamor</h1>
+    <div class="name">Genesis</div>
+    <p>Hoy tu página, y siempre mi corazón.</p>
+    <div class="count" id="count" aria-live="off"></div>
+  </section>
+
+  <!-- ============ 3) CARTA ============ -->
+  <section id="carta">
+    <h2>Una carta para ti</h2>
+    <p class="sub">Léela con calma.</p>
+    <div class="letter" id="letter" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ 4) PLAYLIST ============ -->
+  <section id="playlist">
+    <h2>Canciones que son tú</h2>
+    <p class="sub">Cada una con su razón.</p>
+    <div id="songs"></div>
+  </section>
+
+  <footer>
+    <div class="script">Feliz cumpleaños 27, mi amor</div>
+  </footer>
+</main>
+
+<script>
+/* =====================================================
+   EDITA SOLO ESTA PARTE
+   ===================================================== */
+const PASSWORD = "genesis27";                 // palabra secreta (minúsculas, sin espacios al inicio/final)
+const BIRTHDAY = new Date(2026, 11, 20, 0, 0, 0); // 20 de diciembre de 2026 (mes 11 = diciembre)
+const FROM = "Tu nombre";                     // cómo firmas la carta
+
+const LETTER = [
+  "Mi amor, escribe aquí el primer párrafo de tu carta.",
+  "Cuéntale cómo la conociste, qué sentiste y qué es lo que más admiras de ella.",
+  "Agrega todos los párrafos que quieras: cada línea entre comillas es un párrafo nuevo.",
+  "Feliz cumpleaños 27."
+];
+
+// Pega el enlace de cada canción de Spotify (Compartir > Copiar enlace de la canción).
+const SONGS = [
+  {
+    title: "Nombre de la canción",
+    artist: "Artista",
+    link: "https://open.spotify.com/track/PEGA_AQUI_EL_ID",
+    why: "Me recuerda a ti porque… (escribe tu razón o recuerdo).",
+    lyric: "Escribe aquí el fragmento de la letra que te recuerda a ella.",
+    when: "Opcional: cuándo o dónde la escucharon juntos."
+  },
+  {
+    title: "Otra canción",
+    artist: "Otro artista",
+    link: "https://open.spotify.com/track/PEGA_AQUI_EL_ID",
+    why: "Otra razón por la que esta canción es ella.",
+    lyric: "",
+    when: ""
+  }
+];
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* Contraseña */
+function tryEnter(){
+  if($('pw').value.trim().toLowerCase() === PASSWORD.toLowerCase()){
+    $('gate').classList.add('hidden');
+    setTimeout(()=>{ $('gate').classList.add('gone'); $('intro').classList.remove('gone');
+      requestAnimationFrame(()=>$('intro').classList.remove('hidden')); },800);
+  } else { $('err').textContent = "Esa no es la palabra. Inténtalo otra vez."; $('pw').select(); }
+}
+$('enter').onclick = tryEnter;
+$('pw').addEventListener('keydown', e => { if(e.key==='Enter') tryEnter(); });
+
+/* Sobre */
+$('env').onclick = () => {
+  $('env').classList.add('open');
+  setTimeout(()=>{ $('intro').classList.add('hidden');
+    setTimeout(()=>{ $('intro').classList.add('gone'); $('main').classList.remove('gone'); window.scrollTo(0,0); startAll(); },800); }, reduce?100:1700);
+};
+
+/* Contador */
+function tick(){
+  const box = $('count'), ms = BIRTHDAY - new Date();
+  if(ms <= 0){ box.innerHTML = '<div class="script" style="font-size:2.4rem;color:var(--burgundy)">¡Hoy es tu día!</div>'; return; }
+  const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60, s = Math.floor(ms/1e3)%60;
+  box.innerHTML = [[d,'días'],[h,'horas'],[m,'min'],[s,'seg']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+}
+
+/* Carta con máquina de escribir */
+function typeLetter(){
+  const box = $('letter'); box.innerHTML = '';
+  if(reduce){ box.innerHTML = LETTER.map(t=>`<p>${esc(t)}</p>`).join('') + `<div class="sign">${esc(FROM)}</div>`; return; }
+  let pi = 0, ci = 0, p = document.createElement('p'); p.className='caret'; box.appendChild(p);
+  (function step(){
+    if(pi >= LETTER.length){ p.classList.remove('caret'); box.insertAdjacentHTML('beforeend',`<div class="sign">${esc(FROM)}</div>`); return; }
+    const t = LETTER[pi];
+    if(ci < t.length){ p.textContent += t[ci++]; setTimeout(step, 28); }
+    else { p.classList.remove('caret'); pi++; ci = 0; if(pi < LETTER.length){ p = document.createElement('p'); p.className='caret'; box.appendChild(p); } setTimeout(step, 450); }
+  })();
+}
+
+/* Canciones */
+function spotifyId(url){ const m = String(url).match(/track\/([A-Za-z0-9]+)/); return m ? m[1] : null; }
+function renderSongs(){
+  $('songs').innerHTML = SONGS.map(s => {
+    const id = spotifyId(s.link);
+    return `<article class="song">
+      <h3>${esc(s.title)}</h3><div class="artist">${esc(s.artist)}</div>
+      ${id ? `<iframe loading="lazy" title="${esc(s.title)}" src="https://open.spotify.com/embed/track/${id}" allow="encrypted-media"></iframe>` : ''}
+      ${s.why ? `<p class="why">${esc(s.why)}</p>` : ''}
+      ${s.lyric ? `<blockquote>“${esc(s.lyric)}”</blockquote>` : ''}
+      ${s.when ? `<p class="when">${esc(s.when)}</p>` : ''}
+    </article>`;
+  }).join('');
+}
+
+function startAll(){
+  tick(); setInterval(tick, 1000); renderSongs();
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ io.disconnect(); typeLetter(); } }), {threshold:.35});
+  io.observe($('letter'));
+}
+</script>
+</body>
+</html>
