@@ -6,7 +6,7 @@
 <title>miamor, Genesis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;1,600&family=Kalam:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;1,600&family=Kalam:wght@400;700&family=VT323&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --blush:#F9E6E8; --rose:#EBBBC3; --paper:#FFF9F7; --burgundy:#6E1F31; --wine:#3F0E1B;
@@ -420,6 +420,112 @@ main{animation:mainin 2.2s ease both}
 .why .inner p:last-child{margin-bottom:0}
 .linkbtn{display:block;margin:1.6rem 0 0;padding:.4rem 0;background:none;box-shadow:none;color:var(--cream);font-style:italic;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== FASE 2 · Escena del sobre (mesa de madera, vela, sobre y sello) ===== */
+#intro{padding:0;overflow:hidden;background:#140b08}
+.e-table{position:absolute;inset:-12px;background:url('assets/envelope/mesa-madera.webp') center/cover no-repeat;filter:brightness(.5) saturate(.78) contrast(1.06) blur(.6px)}
+.e-table::after{content:"";position:absolute;inset:0;background:rgba(70,24,22,.3);mix-blend-mode:multiply}
+.e-grain{position:absolute;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .45 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.e-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(10,2,3,0) 30%,rgba(10,2,3,.3) 58%,rgba(6,1,2,.72) 100%)}
+.e-stage{position:absolute;left:0;top:0;transform-origin:0 0;text-align:center}
+.e-stage img{display:block;user-select:none;-webkit-user-drag:none}
+/* luz de la vela: suave y poco anaranjada */
+.e-glow,.e-flame{position:absolute;pointer-events:none;border-radius:50%;mix-blend-mode:screen}
+.e-glow{width:2000px;height:2000px;background:radial-gradient(circle,rgba(255,200,150,.17) 0,rgba(255,176,118,.09) 20%,rgba(255,160,100,.035) 40%,rgba(255,160,100,0) 62%);animation:e-lit 2.8s ease .3s both}
+.e-flame{width:280px;height:280px;background:radial-gradient(circle,rgba(255,226,190,.34) 0,rgba(255,196,140,.12) 30%,rgba(255,190,130,0) 68%);animation:e-lit 2.8s ease .3s both,e-flick 5.3s ease-in-out 3.1s infinite}
+@keyframes e-lit{from{opacity:0}to{opacity:1}}
+@keyframes e-flick{0%,100%{opacity:1}18%{opacity:.965}37%{opacity:.99}55%{opacity:.955}78%{opacity:.985}}
+.e-candle{position:absolute}
+/* sobre en coordenadas de la foto (634×450) */
+.e-env{position:absolute;width:634px;height:450px;transform-origin:0 0}
+.e-env>img,.e-flapwrap>img{position:absolute}
+.e-shadow{left:-40px;top:-40px;width:784px;height:620px;z-index:0}
+.e-interior,.e-body{left:0;top:0;width:634px;height:450px}
+.e-interior{z-index:1}
+.e-body{z-index:4}
+.e-flapwrap{position:absolute;left:0;top:0;width:634px;height:450px;z-index:6;perspective:1100px;perspective-origin:50% 41px;pointer-events:none}
+.e-fsh1{left:-40px;top:-40px;width:784px;height:620px;opacity:0}
+.e-fsh2{left:-40px;top:-300px;width:784px;height:340px;opacity:0}
+.e-flap{position:absolute;left:0;top:0;width:634px;height:450px;transform-style:preserve-3d;transform-origin:50% 5px}
+.e-flap img{position:absolute;left:0;top:0;width:634px;height:450px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.e-back{transform:rotateY(180deg)}
+.e-cardclip{position:absolute;left:-200px;top:-500px;width:1034px;height:750px;z-index:3;overflow:hidden;pointer-events:none}
+.e-card{position:absolute;left:172px;top:334px;width:707px;height:496px;transform-origin:50% 100%;transform:translateY(440px) rotate(1.4deg)}
+/* sello */
+.e-seal{position:absolute;z-index:7;left:238px;top:167px;width:160px;height:170px;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:50%;cursor:pointer;
+  transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease;-webkit-tap-highlight-color:transparent}
+.e-seal img{width:100%;height:100%;pointer-events:none}
+.e-seal:hover,.e-seal:focus-visible{transform:scale(1.045) rotate(-1.4deg);filter:brightness(1.1) saturate(1.05)}
+.e-seal:focus-visible{outline:1px dashed rgba(240,214,170,.7);outline-offset:6px}
+.e-seal:disabled{cursor:default}
+/* textos */
+.e-invite,.e-phrase{position:absolute;left:0;right:0;margin:0;font-family:'Cormorant Garamond','Lora',Georgia,serif;font-style:italic;font-weight:400;color:#f6edd8;text-shadow:0 2px 14px rgba(0,0,0,.7);line-height:1.15}
+.e-invite{letter-spacing:.05em;opacity:0;animation:e-text 1.8s ease 2.4s both}
+.e-phrase{opacity:0;letter-spacing:.03em;text-wrap:balance}
+.e-go{position:absolute;left:50%;margin:0;padding:.2em .4em .5em;transform:translateX(-50%);background:none;border:0;border-radius:0;box-shadow:none;cursor:pointer;font-family:'Cormorant Garamond','Lora',Georgia,serif;font-style:italic;font-size:inherit;
+  color:#efe3c8;opacity:0;pointer-events:none;letter-spacing:.14em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.e-go::after{content:"";position:absolute;left:50%;bottom:0;width:46%;height:1px;background:rgba(240,228,204,.7);transform:translateX(-50%);transition:width .8s ease,background .8s ease}
+.e-go:hover::after,.e-go:focus-visible::after{width:100%;background:rgba(240,226,200,.85)}
+.e-go:focus-visible{outline:none}
+@keyframes e-text{from{opacity:0}to{opacity:.97}}
+/* disposición horizontal (laptop) y vertical (celular) */
+.e-stage.land{width:1600px;height:900px}
+.land .e-env{left:470px;top:245px;transform:scale(1.04)}
+.land .e-candle{width:282px;left:133px;top:480px}
+.land .e-glow{left:-726px;top:-399px}
+.land .e-flame{left:134px;top:461px}
+.land .e-invite,.land .e-phrase{top:745px;font-size:40px}
+.land .e-go{top:797px;font-size:25px}
+.land .e-seal{--sx:430px;--sy:120px}
+.port .e-seal{--sx:191px;--sy:290px}
+.e-stage.port{width:900px;height:1640px}
+.port .e-env{left:38px;top:500px;transform:scale(1.3)}
+.port .e-candle{width:319px;left:24px;top:3px}
+.port .e-glow{left:-821px;top:-860px}
+.port .e-flame{left:39px;top:0px}
+.port .e-invite,.port .e-phrase{top:1325px;font-size:56px;padding:0 40px}
+.port .e-go{top:1480px;font-size:34px}
+/* apertura (se activa con .e-open en #intro) */
+#intro.e-open .e-seal{pointer-events:none;animation:e-peel 2.4s cubic-bezier(.45,.05,.25,1) both}
+@keyframes e-peel{0%{transform:translate(0,0) scale(1) rotate(0);filter:brightness(1)}
+  20%{transform:translate(-3px,-7px) scale(1.11) rotate(-3deg);filter:brightness(1.1)}
+  58%{transform:translate(calc(var(--sx)*.55),calc(var(--sy)*.35 - 46px)) scale(1.07) rotate(9deg);filter:brightness(1.04)}
+  100%{transform:translate(var(--sx),var(--sy)) scale(1) rotate(22deg);filter:brightness(.92)}}
+#intro.e-open .e-invite{animation:e-out 1s ease both}
+@keyframes e-out{from{opacity:.88}to{opacity:0}}
+#intro.e-open .e-flapwrap{animation:e-z 2.2s step-end 1.4s both}
+@keyframes e-z{0%{z-index:6}50%,100%{z-index:2}}
+#intro.e-open .e-flap{animation:e-flap 2.2s cubic-bezier(.5,0,.25,1) 1.4s both}
+@keyframes e-flap{from{transform:rotateX(0)}to{transform:rotateX(180deg)}}
+#intro.e-open .e-front{animation:e-fr 2.2s linear 1.4s both}
+@keyframes e-fr{0%{filter:brightness(1)}45%{filter:brightness(1.1)}50%,100%{filter:brightness(.8)}}
+#intro.e-open .e-back{animation:e-bk 2.2s linear 1.4s both}
+@keyframes e-bk{0%,50%{filter:brightness(.7)}100%{filter:brightness(1)}}
+#intro.e-open .e-fsh1{animation:e-s1 2.2s ease 1.4s both}
+@keyframes e-s1{0%{opacity:0}25%{opacity:.85}55%,100%{opacity:0}}
+#intro.e-open .e-fsh2{animation:e-s2 2.2s ease 1.4s both}
+@keyframes e-s2{0%,45%{opacity:0}100%{opacity:1}}
+#intro.e-open .e-card{animation:e-rise 3s cubic-bezier(.22,.62,.2,1) 3s both}
+@keyframes e-rise{0%{transform:translateY(440px) rotate(1.4deg)}70%{transform:translateY(-6px) rotate(-1.1deg)}100%{transform:translateY(0) rotate(-.8deg)}}
+#intro.e-open .e-phrase{animation:e-ph 2s ease 5.6s both}
+@keyframes e-ph{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#intro.e-open .e-go{animation:e-ph 1.8s ease 7.4s both}
+#intro.e-done .e-go{pointer-events:auto}
+/* un único destello suave en pantallas táctiles, sin hover */
+@media (hover:none){.e-seal{animation:e-glint 2.6s ease 3.6s 1 both}}
+@keyframes e-glint{0%,100%{filter:brightness(1)}50%{filter:brightness(1.2) saturate(1.08)}}
+/* movimiento reducido: sin animaciones, estado final directo */
+@media (prefers-reduced-motion:reduce){
+  .e-glow,.e-flame{animation:none!important}
+  .e-invite{opacity:.97!important}
+  #intro.e-open .e-invite{opacity:0!important}
+  #intro.e-open .e-seal{transform:translate(var(--sx),var(--sy)) rotate(22deg)!important}
+  #intro.e-open .e-flapwrap{z-index:2!important}
+  #intro.e-open .e-flap{transform:rotateX(180deg)!important}
+  #intro.e-open .e-fsh2{opacity:1!important}
+  #intro.e-open .e-card{transform:rotate(-.8deg)!important}
+  #intro.e-open .e-phrase,#intro.e-open .e-go{opacity:1!important}
+}
 </style>
 </head>
 <body>
@@ -458,10 +564,32 @@ main{animation:mainin 2.2s ease both}
 
 <!-- ============ 2) INTRO: SOBRE ============ -->
 <div id="intro" class="gone hidden">
-  <button class="envphoto" id="env" type="button" aria-label="Abrir el sobre">
-    <img src="sobre.jpg" alt="Sobre de papel con una rosa seca">
-  </button>
-  <p class="tap">Toca el sobre para abrirlo</p>
+  <div class="e-table" aria-hidden="true"></div>
+  <div class="e-grain" aria-hidden="true"></div>
+  <div class="e-stage" id="eStage">
+    <div class="e-glow" aria-hidden="true"></div>
+    <div class="e-flame" aria-hidden="true"></div>
+    <img class="e-candle" src="assets/envelope/vela.webp" alt="" aria-hidden="true" draggable="false">
+    <div class="e-env">
+      <img class="e-shadow" src="assets/envelope/sobre-sombra.webp" alt="" aria-hidden="true" draggable="false">
+      <img class="e-interior" src="assets/envelope/sobre-interior.webp" alt="" aria-hidden="true" draggable="false">
+      <div class="e-flapwrap" aria-hidden="true">
+        <img class="e-fsh1" src="assets/envelope/solapa-sombra.webp" alt="" draggable="false">
+        <img class="e-fsh2" src="assets/envelope/solapa-sombra-abierta.webp" alt="" draggable="false">
+        <div class="e-flap">
+          <img class="e-front" src="assets/envelope/sobre-solapa.webp" alt="" draggable="false">
+          <img class="e-back" src="assets/envelope/solapa-reverso.webp" alt="" draggable="false">
+        </div>
+      </div>
+      <div class="e-cardclip"><img class="e-card" src="assets/envelope/flores-secas.webp" alt="Flores secas prensadas sobre papel antiguo" draggable="false"></div>
+      <img class="e-body" src="assets/envelope/sobre-cuerpo.webp" alt="Un sobre de papel envejecido, cerrado con un sello de cera" draggable="false">
+      <button class="e-seal" id="eSeal" type="button" aria-label="Romper el sello y abrir el sobre"><img src="assets/envelope/sello-cera.webp" alt="" draggable="false"></button>
+    </div>
+    <p class="e-invite">Ábrelo, mi amor</p>
+    <p class="e-phrase" role="status">Un pedacito de nosotras te espera</p>
+    <button class="e-go" id="eGo" type="button" tabindex="-1">Continuar</button>
+  </div>
+  <div class="e-vig" aria-hidden="true"></div>
 </div>
 
 <main id="main" class="gone">
@@ -1049,11 +1177,23 @@ document.addEventListener('keydown', e => {
 });
 $('hint').textContent = HINT; drawDots();
 
-/* Sobre */
-$('env').onclick = () => {
-  $('env').classList.add('open');
-  setTimeout(()=>{ $('intro').classList.add('hidden');
-    setTimeout(()=>{ $('intro').classList.add('gone'); $('main').classList.remove('gone'); window.scrollTo(0,0); startAll(); },reduce?100:2200); }, reduce?100:900);
+/* Sobre: escena de la Fase 2 */
+function eFit(){
+  const land = innerWidth / innerHeight >= 1, st = $('eStage'), W = land ? 1600 : 900, H = land ? 900 : 1640;
+  st.classList.toggle('land', land); st.classList.toggle('port', !land);
+  st.style.width = W + 'px'; st.style.height = H + 'px';
+  const s = Math.min(innerWidth / W, innerHeight / H);
+  st.style.transform = `translate(${(innerWidth - W*s)/2}px,${(innerHeight - H*s)/2}px) scale(${s})`;
+}
+addEventListener('resize', eFit); eFit();
+$('eSeal').onclick = () => {
+  const box = $('intro'); if(box.classList.contains('e-open')) return;
+  $('eSeal').disabled = true; box.classList.add('e-open');
+  setTimeout(()=>{ box.classList.add('e-done'); $('eGo').tabIndex = 0; $('eGo').focus({preventScroll:true}); }, reduce?200:9200);
+};
+$('eGo').onclick = () => {
+  $('eGo').disabled = true; $('intro').classList.add('hidden');
+  setTimeout(()=>{ $('intro').classList.add('gone'); $('main').classList.remove('gone'); window.scrollTo(0,0); startAll(); },reduce?100:2200);
 };
 
 /* Contador */
