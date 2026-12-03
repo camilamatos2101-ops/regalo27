@@ -526,6 +526,84 @@ main{animation:mainin 2.2s ease both}
   #intro.e-open .e-card{transform:rotate(-.8deg)!important}
   #intro.e-open .e-phrase,#intro.e-open .e-go{opacity:1!important}
 }
+/* ===== FASE 3 · Página principal: objetos sobre una alfombra persa ===== */
+/* La escena ocupa toda la pantalla; los objetos viven en un "escenario" con
+   coordenadas fijas (1440×900 en laptop, 390×844 en celular) que se escala
+   entero para que nada se corte ni se superponga. */
+#inicio.alf{position:fixed;inset:0;z-index:5;max-width:none;margin:0;padding:0;overflow:hidden;background:#1a0b08}
+#inicio.alf.active{display:block}
+#main:has(#inicio.active) > footer{display:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sc-rug{position:absolute;inset:0;background:url('assets/main/alfombra.webp') center/cover no-repeat}
+.alf.sc-port .sc-rug{background-image:url('assets/main/alfombra-vertical.webp')}
+/* luz cálida desde arriba a la izquierda y viñeta suave (sin oscurecer de más) */
+.sc-shade{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(62% 62% at 50% 50%,rgba(8,3,2,0) 55%,rgba(8,3,2,.13) 100%,rgba(8,3,2,.17) 140%),
+             radial-gradient(120% 120% at 28% 18%,rgba(12,5,3,0) 0%,rgba(12,5,3,.38) 100%)}
+.sc-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 55% at 28% 18%,rgba(255,196,120,.21),rgba(255,196,120,.08) 45%,rgba(255,196,120,0) 100%)}
+
+.sc-stage{position:absolute;left:50%;top:50%;transform-origin:50% 50%;transform:scale(var(--s,1))}
+.alf.sc-land .sc-stage{width:1440px;height:900px;margin:-450px 0 0 -720px}
+.alf.sc-port .sc-stage{width:390px;height:844px;margin:-422px 0 0 -195px}
+
+/* cada objeto: posición del centro (--x,--y), ancho (--w) y giro (--r) */
+.sc-obj{position:absolute;left:0;top:0;width:0;height:0;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;
+  color:inherit;font:inherit;cursor:default;outline:none;-webkit-tap-highlight-color:transparent}
+.sc-obj:focus-visible{outline:none}
+.sc-lift{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px);width:calc(var(--w)*1px);
+  transform:translate(-50%,-50%);cursor:pointer;
+  filter:drop-shadow(1.5px 2.5px 4.4px rgba(18,6,4,.62)) drop-shadow(6px 10px 18px rgba(18,6,4,calc(.42*var(--d,1)))) drop-shadow(14px 24px 52px rgba(18,6,4,calc(.30*var(--d,1))));
+  transition:transform .7s cubic-bezier(.25,.6,.3,1),filter .7s ease,opacity .7s ease}
+.sc-lift img{display:block;width:100%;height:auto;transform:rotate(calc(var(--r)*1deg));
+  user-select:none;-webkit-user-drag:none;transition:filter .7s ease}
+.sc-title{position:absolute;left:calc((var(--tx) + var(--dx,0))*1px);top:calc(var(--ty)*1px);transform:translate(-50%,-50%) rotate(calc(var(--tr,0)*1deg));
+  white-space:nowrap;cursor:pointer;padding:.08em .25em .18em;
+  font-family:'Cormorant Garamond','Lora',Georgia,serif;font-style:italic;font-weight:500;font-size:calc(var(--fs)*1px);line-height:1.1;letter-spacing:.01em;
+  color:#f6edd8;text-shadow:0 1px 2px rgba(10,3,2,.85),0 2px 14px rgba(0,0,0,.7);transition:color .7s ease,text-shadow .7s ease,opacity .7s ease}
+/* subrayado fino que aparece al resaltar el título */
+.sc-title::after{content:"";position:absolute;left:18%;right:18%;bottom:.02em;height:1px;background:rgba(246,237,216,.75);
+  box-shadow:0 1px 3px rgba(0,0,0,.6);transform:scaleX(0);transition:transform .7s ease}
+.sc-note{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px);width:calc(var(--w)*1px);height:auto;
+  transform:translate(-50%,-50%) rotate(calc(var(--r)*1deg));pointer-events:none;user-select:none;
+  filter:drop-shadow(1px 1.6px 2.2px rgba(18,6,4,.45)) drop-shadow(3px 5px 9px rgba(18,6,4,.12));transition:opacity .7s ease}
+
+/* coordenadas aprobadas en los bocetos — laptop */
+.sc-land .o-cam {--x:492;--y:222;--w:292;--r:8; --d:1;   --tx:492;  --ty:386;--tr:2;  --fs:38}
+.sc-land .o-tp  {--x:965;--y:228;--w:318;--r:-6;--d:1.15;--tx:955.5;--ty:436;--tr:-2; --fs:38}
+.sc-land .o-ramo{--x:745;--y:612;--w:372;--r:68;--d:.9;  --tx:768;  --ty:784;--tr:0;  --fs:38}
+.sc-land .sc-note{--x:352;--y:706;--w:196;--r:7}
+/* celular */
+.sc-port .o-cam {--x:128;--y:130;--w:172;--r:7; --d:1;   --tx:128;--ty:229;--tr:2; --fs:25}
+.sc-port .o-tp  {--x:258;--y:350;--w:172;--r:-6;--d:1.15;--tx:253;--ty:468;--tr:-2;--fs:25}
+.sc-port .o-ramo{--x:192;--y:618;--w:232;--r:68;--d:.9;  --tx:206;--ty:728;--tr:0; --fs:25}
+.sc-port .sc-note{--x:84;--y:378;--w:122;--r:9}
+
+/* resaltado: elevación muy ligera, un poco más de luz y el título subrayado */
+.sc-obj.is-on .sc-lift,.sc-obj:focus-visible .sc-lift,.sc-obj.going .sc-lift{transform:translate(-50%,calc(-50% - 5px));
+  filter:drop-shadow(2px 3.5px 5px rgba(18,6,4,.55)) drop-shadow(8px 14px 22px rgba(18,6,4,calc(.40*var(--d,1)))) drop-shadow(18px 32px 60px rgba(18,6,4,calc(.30*var(--d,1))))}
+.sc-obj.is-on img,.sc-obj:focus-visible img,.sc-obj.going img{filter:brightness(1.08) saturate(1.03)}
+.sc-obj.is-on .sc-title,.sc-obj:focus-visible .sc-title,.sc-obj.going .sc-title{color:#fff8ea;text-shadow:0 1px 2px rgba(10,3,2,.85),0 0 18px rgba(255,214,160,.32),0 2px 14px rgba(0,0,0,.7)}
+.sc-obj.is-on .sc-title::after,.sc-obj:focus-visible .sc-title::after,.sc-obj.going .sc-title::after{transform:scaleX(1)}
+
+/* llegada: los objetos aparecen con calma la primera vez */
+.alf.first .sc-lift,.alf.first .sc-title,.alf.first .sc-note{animation:sc-in 1.6s ease both}
+.alf.first .o-cam .sc-lift,.alf.first .o-cam .sc-title{animation-delay:.35s}
+.alf.first .o-tp .sc-lift,.alf.first .o-tp .sc-title{animation-delay:.7s}
+.alf.first .o-ramo .sc-lift,.alf.first .o-ramo .sc-title{animation-delay:1.05s}
+.alf.first .sc-note{animation-delay:1.4s}
+@keyframes sc-in{from{opacity:0}to{opacity:1}}
+
+/* salida hacia una sección: los demás se apagan y la escena se funde */
+.alf.leaving .sc-obj:not(.going) .sc-lift,.alf.leaving .sc-obj:not(.going) .sc-title,.alf.leaving .sc-note{opacity:0;transition-duration:.7s}
+.alf.leaving .sc-glow,.alf.leaving .sc-rug,.alf.leaving .sc-stage{transition:opacity .9s ease .35s;opacity:0}
+.alf .sc-glow,.alf .sc-rug,.alf .sc-stage{transition:opacity .9s ease}
+/* corrección: anula la regla antigua .o-cam (portada «mesa» descartada) que giraba 2° y movía la cámara de la alfombra */
+.alf .sc-obj.o-cam,.alf .sc-obj.o-cam:hover,.alf .sc-obj.o-cam:focus-visible{transform:none;z-index:auto}
+
+@media (prefers-reduced-motion:reduce){
+  .alf .sc-lift,.alf .sc-lift img,.alf .sc-title,.alf .sc-title::after{transition:none!important;animation:none!important}
+  .sc-obj.is-on .sc-lift,.sc-obj:focus-visible .sc-lift,.sc-obj.going .sc-lift{transform:translate(-50%,-50%)}
+}
 </style>
 </head>
 <body>
@@ -593,31 +671,27 @@ main{animation:mainin 2.2s ease both}
 </div>
 
 <main id="main" class="gone">
-  <section class="hero page active" id="inicio">
-    <h1>miamor</h1>
-    <div class="name">Genesis</div>
-    <div class="table">
-      <button type="button" class="obj o-roses" data-go="carta" aria-label="Abrir la carta">
-        <span class="print"><img src="rosas-foto.jpg" alt="Ramo de rosas rojas envuelto en papel translúcido"></span>
-        <span class="label">la carta</span>
+  <section class="page active alf sc-land first" id="inicio" aria-label="Nuestra alfombra de recuerdos">
+    <h1 class="sr-only">miamor, Genesis</h1>
+    <div class="sc-rug" aria-hidden="true"></div>
+    <div class="sc-shade" aria-hidden="true"></div>
+    <div class="sc-stage" id="scStage">
+      <img class="sc-note" src="assets/main/nota.webp" width="631" height="132" alt="" aria-hidden="true" draggable="false">
+      <button type="button" class="sc-obj o-cam" data-scene="fotos" aria-label="Nuestros recuerdos: abrir las fotos">
+        <span class="sc-lift"><img src="assets/main/camara.webp" width="706" height="512" alt="" draggable="false"></span>
+        <span class="sc-title" aria-hidden="true">Nuestros recuerdos</span>
       </button>
-      <button type="button" class="obj o-cam" data-go="fotos" aria-label="Abrir las fotos">
-        <span class="print"><img src="camara.jpg" alt="Cámara compacta plateada de los años 2000"></span>
-        <span class="label">las fotos</span>
+      <button type="button" class="sc-obj o-tp" data-scene="playlist" aria-label="Así suena nuestro amor: abrir las canciones">
+        <span class="sc-lift"><img src="assets/main/tocadiscos.webp" width="643" height="647" alt="" draggable="false"></span>
+        <span class="sc-title" aria-hidden="true">Así suena nuestro amor</span>
       </button>
-      <button type="button" class="obj o-tape" data-go="playlist" aria-label="Abrir las canciones">
-        <span class="print vinylprint">
-          <span class="vstage" aria-hidden="true">
-            <span class="vinyl"><span class="disc"><i class="vlabel"><u></u></i></span></span>
-            <span class="sleeve"><b class="stitle">Nuestro vinilo</b><span class="ssub">Genesis · 27</span><em class="snote">para ti, mi amor</em></span>
-          </span>
-          <img class="vphoto" src="vinilo.jpg" alt="Disco de vinilo con su funda" onerror="this.remove()">
-        </span>
-        <span class="label">las canciones</span>
+      <button type="button" class="sc-obj o-ramo" data-scene="carta" aria-label="Para ti, mi amor: abrir la carta">
+        <span class="sc-lift"><img src="assets/main/ramo.webp" width="712" height="564" alt="" draggable="false"></span>
+        <span class="sc-title" aria-hidden="true">Para ti, mi amor</span>
       </button>
     </div>
-    <p class="hint">Toca un objeto</p>
-    <div class="count" id="count" aria-live="off"></div>
+    <div class="sc-glow" aria-hidden="true"></div>
+    <div class="count" id="count" hidden></div>
   </section>
 
   <!-- ============ 3) CARTA ============ -->
@@ -1368,6 +1442,69 @@ function startAll(){
   fillVinylLabels();
   tick(); setInterval(tick, 1000); renderTracklist(); loadSpotifyMeta(); loadSpotifyApi(); renderCouple(); setShot(0);
 }
+
+/* ===== FASE 3 · Escena de la alfombra (página principal) ===== */
+(function(){
+  const scene = $('inicio'), stage = $('scStage');
+  if(!scene || !stage) return;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  /* escala el escenario completo para que quepa sin cortes ni desplazamiento */
+  function fitScene(){
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const port = vw / vh < 1;
+    scene.classList.toggle('sc-port', port); scene.classList.toggle('sc-land', !port);
+    const s = port ? Math.min(vw/390, vh/768) : Math.min(vw/1120, vh/840, vw/1440);
+    stage.style.setProperty('--s', s.toFixed(4));
+    keepTitlesInside();
+  }
+  /* seguridad: si un título no cabe (p. ej. mientras carga la tipografía), se acerca al centro */
+  function keepTitlesInside(){
+    const m = 10, vw = window.innerWidth, s = parseFloat(stage.style.getPropertyValue('--s')) || 1;
+    scene.querySelectorAll('.sc-title').forEach(t => {
+      t.style.removeProperty('--dx');
+      const r = t.getBoundingClientRect(); let dx = 0;
+      if(r.left < m) dx = m - r.left; else if(r.right > vw - m) dx = (vw - m) - r.right;
+      if(dx) t.style.setProperty('--dx', (dx / s).toFixed(1));
+    });
+  }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => keepTitlesInside());
+  fitScene();
+  addEventListener('resize', fitScene);
+  if('ResizeObserver' in window) new ResizeObserver(() => keepTitlesInside()).observe(scene);
+  addEventListener('orientationchange', () => setTimeout(fitScene, 250));
+
+  const objs = [...scene.querySelectorAll('.sc-obj')];
+  /* resaltado con ratón (en táctil no queda "pegado") */
+  objs.forEach(b => {
+    b.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') b.classList.add('is-on'); });
+    b.addEventListener('pointerleave', () => b.classList.remove('is-on'));
+  });
+
+  /* al elegir un objeto: los demás se apagan, la escena se funde y se abre la sección */
+  let busy = false, last = null;
+  /* al volver a la mesa, el foco regresa al objeto que se abrió */
+  document.addEventListener('click', e => {
+    if(e.target.closest('[data-go="inicio"]') && last) setTimeout(() => last.focus({preventScroll:true}), 0);
+  });
+  scene.addEventListener('click', e => {
+    const b = e.target.closest('.sc-obj');
+    if(!b || busy || !scene.classList.contains('active')) return;
+    busy = true;
+    const go = () => {
+      show(b.dataset.scene);
+      scene.classList.remove('leaving', 'first');
+      objs.forEach(o => o.classList.remove('going', 'is-on'));
+      busy = false;
+      const back = document.querySelector('#' + b.dataset.scene + ' .back');
+      if(back) back.focus({preventScroll:true});
+      last = b;
+    };
+    if(rm.matches){ go(); return; }
+    b.classList.add('going');
+    scene.classList.add('leaving');
+    setTimeout(go, 1250);
+  });
+})();
 </script>
 </body>
 </html>
